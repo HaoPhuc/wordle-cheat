@@ -247,19 +247,19 @@ function stats(S, g) {
   const n = S.length, off = g * A;
   let t = 0, win = 0;
   for (let j = 0; j < n; j++) { const p = M[off + S[j]]; if (cnt[p]++ === 0) touched[t++] = p; }
-  let sl = 0, sq = 0, worst = 0, groups = 0;
+  let sl = 0, sq = 0, worst = 0, singles = 0;
   for (let q = 0; q < t; q++) {
     const p = touched[q], c = cnt[p];
     cnt[p] = 0;
     sl += CLOG[c]; sq += c * c;
-    if (p === WIN) win = 1; else { groups++; if (c > worst) worst = c; }
+    if (p === WIN) win = 1; else { if (c === 1) singles++; if (c > worst) worst = c; }
   }
   return {
     bits: Math.log2(n) - sl / n,
     left: sq / n,
     worst,
     winNow: win / n,
-    winNext: (win + groups) / n,          // best case: next guess is always a candidate
+    winNext: (win + singles) / n,         // done by next: win now, or the guess leaves exactly one answer
   };
 }
 
